@@ -137,6 +137,8 @@ describe('Converter', () => {
         assert.equal(result.outputBuffer.slice(0, 2).toString(), 'PK',
             'DOCX output should be a valid ZIP');
         assert.equal(result.diagramCount, 2, 'should count both diagrams');
+        // ZIP entry names are stored uncompressed.
+        assert.ok(result.outputBuffer.includes('word/media/'), 'diagrams should be embedded as images');
     });
 
     test('mermaid alt text is captured in correct capture group', async () => {

@@ -3,7 +3,7 @@ import { promises as fs, readFileSync, existsSync, statSync } from 'fs';
 import { join, dirname, resolve, extname, sep } from 'path';
 import { createRequire } from 'module';
 import { Marked } from 'marked';
-import HTMLtoDOCX from 'html-to-docx';
+import HTMLtoDOCX from '@turbodocx/html-to-docx';
 import markedKatex from 'marked-katex-extension';
 import { createRenderSession, type MermaidRenderSession } from './mermaidRenderer.js';
 import { DiagramCache } from './diagramCache.js';
@@ -944,11 +944,12 @@ export class Converter {
         if (this.options.format === 'docx') {
             let docxArrayBuffer: ArrayBuffer;
             try {
+                // Typed as a union with Blob, which only the browser build returns.
                 docxArrayBuffer = await HTMLtoDOCX(fullHtml, null, {
                     table: { row: { cantSplit: true } },
                     footer: true,
                     pageNumber: true,
-                });
+                }) as ArrayBuffer;
             } catch (err) {
                 throw new Error(
                     `DOCX conversion failed: ${err instanceof Error ? err.message : String(err)}. ` +
