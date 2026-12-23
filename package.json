@@ -74,6 +74,7 @@
     "puppeteer": "^25.13.0"
   },
   "overrides": {
-    "image-size": "^2.0.4"
+    "image-size": "^2.0.4",
+    "domutils": "^4.1.0"
   }
 }
